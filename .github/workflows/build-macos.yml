@@ -74,7 +74,8 @@ jobs:
           cp "$DMG" release-assets/
 
           cd release-assets
-          shasum -a 256 "$(basename "$APP")" "$(basename "$DMG")" > SHA256SUMS.txt
+          # .app 是目录，不能直接 shasum；校验和只针对 DMG 安装包。
+          shasum -a 256 "$(basename "$DMG")" > SHA256SUMS.txt
           ls -la
 
       - name: Upload macOS artifact
